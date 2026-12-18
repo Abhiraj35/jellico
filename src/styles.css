@@ -1,0 +1,30 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above the rest of the file.
+ * - jellico.css holds the page styles and palette tokens.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "./jellico.css";
+
+:root {
+  --font-fat: "Bagel Fat One", system-ui, sans-serif;
+  --font-text: "Figtree Variable", system-ui, sans-serif;
+
+  /* Jellico palette */
+  --milk: oklch(0.804 0.116 7.2);
+  --ink: oklch(0.297 0.111 10.9);
+  --jelly: oklch(0.614 0.233 16);
+  --word: oklch(0.97 0.015 7.5);
+  --jelly-highlight: oklch(1 0 0);
+  --jelly-letter-shadow:
+    0 -1px 0 color-mix(in oklab, var(--jelly-highlight) 65%, transparent),
+    0 2px 0 color-mix(in oklab, var(--jelly) 42%, var(--milk)),
+    0 4px 0 color-mix(in oklab, var(--ink) 16%, var(--milk)),
+    0 7px 10px color-mix(in oklab, var(--jelly) 18%, transparent);
+}
+
+body {
+  background-color: var(--milk);
+  color: var(--ink);
+}

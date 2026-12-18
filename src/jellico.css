@@ -1,0 +1,378 @@
+/* Page styles for the Jellico practice copy. Colours come from the tokens in styles.css. */
+@font-face { font-family: "Bagel Fat One"; font-style: normal; font-display: swap; font-weight: 400; src: url("/fonts/bagel-fat-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree Variable"; font-style: normal; font-display: swap; font-weight: 300 900; src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2"); }
+/* Registered so the whole page can glide from one flavour's colours to the next. */
+@property --milk { syntax: "<color>"; inherits: true; initial-value: oklch(0.804 0.116 7.2); }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: oklch(0.297 0.111 10.9); }
+@property --jelly { syntax: "<color>"; inherits: true; initial-value: oklch(0.614 0.233 16); }
+@property --word { syntax: "<color>"; inherits: true; initial-value: oklch(0.97 0.015 7.5); }
+html { transition: --milk 0.85s ease-in-out, --ink 0.85s ease-in-out, --jelly 0.85s ease-in-out, --word 0.85s ease-in-out; }
+html[data-flavour="strawberry"] { --jelly: oklch(0.614 0.233 16.0); --milk: oklch(0.804 0.116 7.2); --ink: oklch(0.297 0.111 10.9); --word: oklch(0.970 0.015 7.5); }
+html[data-flavour="orange"] { --jelly: oklch(0.689 0.194 46.0); --milk: oklch(0.819 0.129 62.5); --ink: oklch(0.317 0.094 43.0); --word: oklch(0.975 0.018 70.2); }
+html[data-flavour="lemon"] { --jelly: oklch(0.774 0.160 80.2); --milk: oklch(0.878 0.155 89.5); --ink: oklch(0.339 0.070 80.9); --word: oklch(0.986 0.025 97.1); }
+html[data-flavour="lime"] { --jelly: oklch(0.650 0.195 136.4); --milk: oklch(0.855 0.175 125.6); --ink: oklch(0.323 0.093 134.4); --word: oklch(0.988 0.033 119.7); }
+html[data-flavour="blueberry"] { --jelly: oklch(0.599 0.195 255.3); --milk: oklch(0.807 0.101 250.4); --ink: oklch(0.288 0.088 255.4); --word: oklch(0.976 0.012 247.9); }
+html[data-flavour="ice"] { --jelly: oklch(0.599 0.195 255.3); --milk: oklch(0.935 0.03 255.6); --ink: oklch(0.288 0.088 255.4); --word: oklch(1 0 0); }
+html[data-flavour="grape"] { --jelly: oklch(0.551 0.246 301.6); --milk: oklch(0.782 0.135 302.7); --ink: oklch(0.272 0.131 295.3); --word: oklch(0.970 0.018 306.7); }
+html[data-flavour="cola"] { --jelly: oklch(0.453 0.121 43.2); --milk: oklch(0.761 0.089 52.9); --ink: oklch(0.256 0.067 38.2); --word: oklch(0.971 0.018 59.5); }
+html[data-flavour="mint"] { --jelly: oklch(0.677 0.125 177.1); --milk: oklch(0.836 0.101 177.1); --ink: oklch(0.305 0.056 178.1); --word: oklch(0.987 0.018 179.4); }
+.jellico {
+  --pad: clamp(16px, 3.4vw, 48px);
+  --boing: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  font: 550 19px/1.45 var(--font-text);
+  color: var(--ink);
+  overflow-x: clip;
+}
+html { scroll-behavior: smooth; }
+.jellico :is(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+.jellico :is(h1, h2, h3) { font: 400 1em/1.02 var(--font-fat); text-wrap: balance; text-shadow: var(--jelly-letter-shadow); }
+/* Raised, soft lettering without distorting the readable paragraph text. */
+.jellico :is(h1, h2) { transform-origin: center bottom; }
+@keyframes jelly-nudge {
+  0%, 100% { transform: scale(1); }
+  28% { transform: scale(1.025, 0.965) rotate(-0.35deg); }
+  52% { transform: scale(0.987, 1.025) rotate(0.25deg); }
+  76% { transform: scale(1.008, 0.993); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .jellico :is(h1, h2):hover { animation: jelly-nudge 0.75s ease-out; }
+}
+.jellico :is(button, a, input) { font: inherit; color: inherit; }
+.jellico button { cursor: pointer; background: none; border: 0; padding: 0; }
+.jellico :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+/* Pills and buttons lean and squish under the pointer; jelly.ts writes these variables from springs. */
+.jellico .jelly-live {
+  transform: perspective(800px) translate3d(var(--jelly-x, 0px), var(--jelly-y, 0px), 0) rotateX(var(--jelly-rx, 0deg)) rotateY(var(--jelly-ry, 0deg)) scale(var(--jelly-sx, 1), var(--jelly-sy, 1));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.jellico .hidden { clip-path: inset(50%); white-space: nowrap; width: 1px; height: 1px; position: absolute; overflow: hidden; }
+.jellico h1 { font-size: clamp(38px, min(5.2vw, 9svh), 92px); }
+.jellico h2 { font-size: clamp(38px, min(5.6vw, 10svh), 92px); }
+.say { text-align: center; justify-items: center; gap: clamp(9px, 1.9svh, 20px); max-width: 100%; display: grid; }
+.sub { text-wrap: balance; max-width: 35em; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.4; }
+.room { width: min(1360px, 100%); height: 100%; position: relative; }
+.room .spot { position: absolute; display: grid; place-items: center; pointer-events: none; }
+
+/* the live character's canvas sits behind the page; only real controls catch the pointer */
+.set { touch-action: pan-y; user-select: none; width: 100%; height: 100%; position: fixed; inset: 0; }
+.jellico main { pointer-events: none; position: relative; }
+.jellico main :is(a, button, form, h1, h2, h3, p) { pointer-events: auto; }
+.jellico .hero .hint { pointer-events: none; }
+.jellico:not(.broken) .blob { display: none; }
+.broken .set { display: none; }
+.jellico .plate { z-index: 3; min-height: 44px; font: 400 20px/44px var(--font-fat); white-space: nowrap; color: var(--ink); will-change: transform; border-radius: 22px; padding: 0 16px; position: fixed; top: 0; left: 0; translate: -50%; }
+/* The plate's position lives in an inline transform, so it wobbles with the individual properties. */
+.jellico .plate.jelly-live { transform: none; translate: calc(-50% + var(--jelly-x, 0px)) var(--jelly-y, 0px); rotate: var(--jelly-rot, 0deg); scale: var(--jelly-sx, 1) var(--jelly-sy, 1); will-change: transform, translate, rotate, scale; }
+.plate b { animation: pop 0.6s var(--boing) both; font-weight: 400; display: block; }
+@keyframes pop { 0% { scale: 0; } }
+.jellico .plate.mate { pointer-events: none; text-align: center; padding: 2px 0 0; font-size: clamp(19px, 1.9vw, 28px); line-height: 1.1; }
+.plate.mate span { font: 600 clamp(16px, 1.2vw, 18px)/1.3 var(--font-text); margin-top: 2px; display: block; }
+.jellico .plate[aria-pressed="true"] { background: var(--ink); color: var(--word); }
+.jellico .plate:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--ink) 13%, transparent); }
+
+/* A curved jelly skin: broad soft reflection, a thin rim and a tinted underside. */
+.goo { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 32% 0%, color-mix(in oklab, var(--jelly-highlight) 85%, transparent), transparent 66%), linear-gradient(180deg, color-mix(in oklab, var(--milk) 32%, var(--word)), color-mix(in oklab, var(--milk) 60%, var(--word)) 43%, color-mix(in oklab, var(--milk) 82%, var(--jelly)) 82%, color-mix(in oklab, var(--milk) 52%, var(--word)));
+  box-shadow: inset 0 1px 1px color-mix(in oklab, var(--jelly-highlight) 95%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--jelly-highlight) 55%, transparent), inset 2px 0 5px color-mix(in oklab, var(--word) 52%, transparent), inset -2px 0 6px color-mix(in oklab, var(--jelly) 19%, transparent), inset 0 -5px 8px color-mix(in oklab, var(--jelly) 26%, transparent), 0 3px 2px color-mix(in oklab, var(--jelly) 20%, transparent), 0 8px 16px -6px color-mix(in oklab, var(--ink) 22%, transparent); }
+.goo i { position: absolute; border-radius: 50%; background: var(--jelly-highlight); pointer-events: none; }
+.goo i:nth-child(1) { top: 5px; left: 5%; width: 62%; height: 30%; background: linear-gradient(180deg, color-mix(in oklab, var(--jelly-highlight) 66%, transparent), color-mix(in oklab, var(--jelly-highlight) 6%, transparent)); filter: blur(1px); }
+.goo i:nth-child(2) { top: 6px; left: 8%; width: 23%; height: 2px; opacity: 0.8; filter: blur(0.4px); }
+.goo i:nth-child(3) { bottom: 4px; left: 21%; width: 58%; height: 12%; background: radial-gradient(ellipse, color-mix(in oklab, var(--word) 50%, transparent), transparent 72%); filter: blur(2px); }
+.goo.dark { background: radial-gradient(ellipse at 35% 0%, color-mix(in oklab, var(--word) 22%, transparent), transparent 64%), linear-gradient(180deg, color-mix(in oklab, var(--ink) 70%, var(--jelly)), var(--ink) 57%, color-mix(in oklab, var(--ink) 78%, var(--jelly)) 86%, color-mix(in oklab, var(--ink) 58%, var(--jelly)));
+  box-shadow: inset 0 1px 1px color-mix(in oklab, var(--word) 45%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--jelly) 65%, transparent), inset 2px 0 5px color-mix(in oklab, var(--jelly) 30%, transparent), inset 0 -5px 9px color-mix(in oklab, var(--ink) 70%, transparent), 0 3px 2px color-mix(in oklab, var(--ink) 24%, transparent), 0 8px 16px -6px color-mix(in oklab, var(--ink) 28%, transparent); }
+.goo.dark i:nth-child(1) { opacity: 0.35; }
+.goo.dark i:nth-child(2) { opacity: 0.55; }
+.goo.dark i:nth-child(3) { opacity: 0.5; }
+
+/* stand-in character */
+.blob {
+  height: 92%; max-height: 330px; aspect-ratio: 1.15; border-radius: 50%; position: relative; margin-top: 4%;
+  background: radial-gradient(circle at 50% 62%, color-mix(in oklab, var(--jelly) 78%, white), var(--jelly) 62%, color-mix(in oklab, var(--jelly) 86%, var(--ink)));
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--jelly) 70%, white), 0 30px 90px color-mix(in oklab, var(--jelly) 30%, transparent);
+  display: flex; justify-content: center; align-items: center; gap: 12%;
+}
+.blob::before { content: ""; position: absolute; top: 3.5%; left: 15%; width: 52%; height: 44%; border-radius: 50%; border-top: 8px solid oklch(1 0 0 / 0.92); rotate: -9deg; }
+.blob { max-width: 100%; }
+.blob .eye { width: 12%; aspect-ratio: 0.76; border-radius: 50%; margin-top: -6%; background: radial-gradient(circle at 38% 30%, white 0 15%, transparent 17%), radial-gradient(circle at 66% 68%, oklch(1 0 0 / 0.45) 0 8%, transparent 10%), oklch(0.16 0.03 11); }
+
+/* top bar */
+.nav {
+  z-index: 5; width: min(950px, 100% - 2 * var(--pad)); height: 64px; margin: auto; padding: 0 9px 0 28px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  position: fixed; top: 14px; left: 0; right: 0; border-radius: 32px; isolation: isolate;
+  box-shadow: 0 5px 0 color-mix(in oklab, var(--jelly) 28%, transparent), 0 12px 24px color-mix(in oklab, var(--ink) 12%, transparent);
+}
+.nav > .goo {
+  /* Share the same lighting as the smaller pills, rather than painting a flat bar. */
+  opacity: 0.98;
+}
+.nav nav { display: flex; position: relative; }
+.nav nav a { white-space: nowrap; border-radius: 23px; padding: 0 15px; font: 400 17px/46px var(--font-fat); text-decoration: none; text-shadow: 0 1px 0 color-mix(in oklab, var(--jelly-highlight) 65%, transparent); transition: background-color 0.25s, box-shadow 0.25s; }
+.nav nav a:hover, .nav nav a[aria-current] { background: radial-gradient(ellipse at 38% 0%, color-mix(in oklab, var(--word) 65%, transparent), transparent 68%), linear-gradient(180deg, color-mix(in oklab, var(--jelly) 12%, transparent), color-mix(in oklab, var(--jelly) 30%, transparent)); box-shadow: inset 0 1px 1px color-mix(in oklab, var(--jelly-highlight) 85%, transparent), inset 0 -3px 5px color-mix(in oklab, var(--jelly) 27%, transparent), 0 2px 3px color-mix(in oklab, var(--jelly) 18%, transparent); }
+.jellico .logo { font: 400 29px/46px var(--font-fat); text-decoration: none; text-shadow: var(--jelly-letter-shadow); }
+.jellico .cta { font: 400 19px/46px var(--font-fat); color: var(--word); white-space: nowrap; border-radius: 23px; padding: 0 24px; text-decoration: none; position: relative; isolation: isolate; }
+.nav .cta { box-shadow: 0 3px 0 color-mix(in oklab, var(--ink) 28%, transparent); text-shadow: 0 2px 2px color-mix(in oklab, var(--ink) 60%, transparent); }
+
+/* opening + closing */
+.hero, .get { padding: clamp(92px, 12.5svh, 118px) var(--pad) 26px; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; display: grid; position: relative; }
+.hero { height: 100svh; min-height: 560px; }
+:is(.hero, .get) .spot { width: min(74vw, 560px); height: min(82%, 560px); margin: auto; bottom: 8%; left: 0; right: 0; }
+.press { text-align: center; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; width: 100%; display: grid; position: relative; }
+.wall { inset: 3% 0 33%; position: absolute; z-index: -1; display: grid; place-items: center; pointer-events: none; font: 400 clamp(90px, min(24.6vw, 44svh), 380px)/0.8 var(--font-fat); font-style: normal; color: color-mix(in oklab, var(--milk) 7%, white); letter-spacing: -0.01em; white-space: nowrap; }
+/* the word is sized by Wall.tsx to fill its box, and spreads out from behind him like wet paint */
+.wall span { line-height: 0.9; letter-spacing: -0.01em; display: block; }
+.wall.on span { animation: 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both spread; }
+@keyframes spread { 0% { clip-path: circle(0% at 50% 85%); } 100% { clip-path: circle(150% at 50% 85%); } }
+.ask { isolation: isolate; width: min(640px, 100%); height: 78px; color: var(--word); border-radius: 39px; align-items: center; gap: 10px; padding: 0 11px 0 30px; display: flex; position: relative; }
+.ask:focus-within { outline: 3px solid var(--ink); outline-offset: 5px; }
+.line { text-align: left; flex: 1; align-items: center; gap: 11px; min-width: 0; height: 100%; display: flex; }
+.ask label { cursor: text; flex: none; font-size: 20px; font-weight: 650; }
+.jellico .ask input { min-width: 0; height: 100%; color: var(--word); font: 400 30px/1 var(--font-fat); caret-color: var(--jelly); background: none; border: 0; outline: 0; flex: 1; }
+.ask input::placeholder { color: var(--word); opacity: 0.64; }
+.jellico .fat { min-height: 56px; font: 400 22px/1 var(--font-fat); background: var(--word); color: var(--ink); border-radius: 28px; flex: none; place-items: center; padding: 0 26px; text-decoration: none; display: grid; }
+.jellico .ask .fat:focus-visible { outline: 3px solid var(--word); outline-offset: -6px; border-radius: 28px; }
+.jellico .fat.quiet { color: var(--word); background: none; margin-right: -6px; padding: 0 12px; }
+.knobs { right: var(--pad); gap: 6px; display: flex; position: absolute; bottom: 41px; }
+.jellico .knobs button { width: 46px; height: 46px; transition: background-color 0.2s; border-radius: 23px; place-items: center; display: grid; }
+.jellico .knobs button:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); }
+.knobs svg { fill: none; stroke: currentColor; stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; width: 26px; height: 26px; }
+.hint { min-height: 1.45em; font-size: 18px; font-weight: 650; }
+.get { height: calc(100svh - 138px); min-height: 560px; margin-top: 6svh; padding-bottom: 8px; }
+
+/* who he can be */
+.who { text-align: center; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr); justify-items: center; min-height: 100svh; padding: 104px 0 30px; display: grid; }
+.jellico .who h2 { padding: 0 var(--pad); font-size: clamp(37px, min(4.9vw, 8.4svh), 84px); }
+.reel { justify-items: center; width: 100%; height: clamp(300px, 56svh, 620px); display: grid; position: relative; }
+.reel .wall { inset: 5% 4% 50%; font-size: clamp(70px, 14vw, 220px); }
+.reel .spot { width: 62vw; height: 64%; margin: auto; bottom: 9%; left: 0; right: 0; }
+.reel ul { touch-action: pan-y; user-select: none; pointer-events: auto; cursor: grab; position: absolute; inset: 0; overflow: clip; }
+.reel ul.held, .jellico .reel ul.held button { cursor: grabbing; }
+.reel li { position: absolute; top: 0; left: 0; }
+.jellico .reel button { width: var(--wide, 0px); height: var(--wide, 0px); cursor: inherit; border-radius: 50%; position: absolute; translate: -50% -50%; }
+.jellico .reel button:not([aria-current]) { cursor: pointer; }
+.reel li span { font: 400 clamp(19px, 1.7vw, 25px)/1 var(--font-fat); white-space: nowrap; opacity: 0; transition: opacity 0.3s, scale 0.6s var(--boing); position: absolute; top: calc(100% + 0.7em); left: 50%; translate: -50%; scale: 0.5; }
+.reel .out li span { opacity: var(--name, 0); transition-delay: 0.7s; scale: 1; }
+.told { padding: 0 var(--pad); grid-template-columns: auto minmax(0, 33em) auto; justify-content: center; align-items: center; gap: clamp(14px, 2.4vw, 36px); margin-top: clamp(6px, 1.6svh, 18px); display: grid; }
+.jellico .arrow { isolation: isolate; width: 58px; height: 58px; color: var(--word); border-radius: 29px; place-items: center; display: grid; position: relative; }
+.arrow .goo { overflow: hidden; }
+.arrow .goo i:nth-child(2) { display: none; }
+.arrow svg { fill: none; stroke: currentColor; stroke-width: 3.4px; stroke-linecap: round; stroke-linejoin: round; width: 28px; height: 28px; transition: translate 0.6s var(--boing); }
+.arrow:first-child:hover svg { translate: -4px; }
+.arrow:last-child:hover svg { translate: 4px; }
+.does { text-wrap: balance; min-height: 2.7em; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; animation: 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both rise; }
+@keyframes rise { 0% { opacity: 0; translate: 0 0.5em; } }
+/* without live drawing the row becomes a plain list of names to pick from */
+.broken .reel { align-self: center; height: auto; }
+.broken .reel .room { display: none; }
+.broken .reel ul { max-width: 900px; padding: 24px var(--pad); cursor: auto; flex-wrap: wrap; justify-content: center; gap: 10px 12px; display: flex; position: static; }
+.broken .reel :is(li, button, span) { display: block; position: static; translate: none; }
+.jellico.broken .reel button { cursor: pointer; background: color-mix(in srgb, var(--word) 45%, transparent); border-radius: 26px; width: auto; height: auto; padding: 14px 20px; }
+.jellico.broken .reel button[aria-current] { background: var(--ink); color: var(--word); }
+.broken .reel li span { opacity: 1; scale: 1; }
+.does b { font: 400 1.12em/1 var(--font-fat); }
+.more { padding: 0 var(--pad); text-wrap: balance; margin-top: 12px; }
+.more a { text-underline-offset: 0.18em; font-weight: 750; text-decoration-thickness: 2px; }
+
+/* his day */
+.day { padding: 104px 0 6svh; }
+.day > .say { padding: 0 var(--pad); }
+.row { max-width: 1480px; min-height: 92svh; padding: 0 var(--pad); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 90px); margin: auto; display: grid; }
+.row .room { height: min(76svh, 700px); }
+.row .spot { width: 76%; height: 62%; margin: auto; bottom: 7%; left: 0; right: 0; }
+/* the time of day, written on the wall behind him while he is in that step */
+.row .wall { inset: 2% 4% 50%; font-size: clamp(70px, min(12.5vw, 30svh), 210px); }
+.wall:not(.on) { opacity: 0; transition: opacity 0.35s; }
+.row:nth-of-type(2n) .room { order: 1; }
+.said::before, .said::after { content: ""; background: var(--ink); border-radius: 50%; position: absolute; box-shadow: inset 2px 3px 0 -1px #fff8; }
+.said::before { width: 17px; height: 17px; top: 56%; left: -25px; }
+.said::after { width: 10px; height: 10px; top: 78%; left: -43px; }
+.row:nth-of-type(2n) .said::before { left: auto; right: -25px; }
+.row:nth-of-type(2n) .said::after { left: auto; right: -43px; }
+.talk { justify-items: start; gap: clamp(11px, 2.1svh, 20px); max-width: 33em; font-size: clamp(18px, 1.5vw, 23px); display: grid; }
+.jellico .talk h3 { margin-top: 0.25em; font-size: clamp(33px, min(3.9vw, 7svh), 62px); }
+.talk p { text-wrap: pretty; }
+.talk b { font: 400 1.14em/1 var(--font-fat); }
+.jellico .said { color: var(--word); isolation: isolate; border-radius: 2em; font: 400 clamp(21px, 2vw, 31px)/1.2 var(--font-fat); padding: 0.82em 1.3em 0.86em; position: relative; text-wrap: balance; }
+
+/* how he splits */
+/* the section is tall and its content stays on screen, so scrolling through it turns the three steps */
+.team { height: 330svh; }
+.hold { max-width: 1480px; height: 100svh; min-height: 540px; padding: 92px var(--pad) 26px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(20px, 3vw, 56px); margin: auto; display: grid; position: sticky; top: 0; }
+.tale h2 span { display: inline-block; }
+.jellico .tale h2 { margin-bottom: clamp(22px, 4.5svh, 44px); font-size: clamp(38px, min(5vw, 9.4svh), 74px); }
+.jellico .tale li { opacity: 0.66; padding: 9px 0 9px 34px; transition: opacity 0.35s; position: relative; }
+.tale li::before { content: ""; background: var(--ink); opacity: 0.35; width: 18px; height: 18px; transition: 0.5s var(--boing); border-radius: 50%; position: absolute; top: 15px; left: 0; }
+.tale li > div { grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.3, 1); display: grid; }
+.tale li.on > div { grid-template-rows: 1fr; }
+.jellico .tale li.on { opacity: 1; }
+.tale li.on::before { background: var(--jelly); opacity: 1; scale: 1.25; }
+.jellico .tale h3 { font-size: clamp(24px, 2.1vw, 31px); line-height: 1.15; }
+.tale li p { text-wrap: pretty; max-width: 25em; min-height: 0; font-size: clamp(18px, 1.45vw, 21px); overflow: hidden; }
+.team .mate { width: min(26%, 25svh); height: 25%; position: absolute; pointer-events: none; }
+.team .mate:nth-of-type(2) { top: 3%; left: 1%; }
+.team .mate:nth-of-type(3) { top: 3%; right: 1%; }
+.team .mate:nth-of-type(4) { bottom: 13%; left: 1%; }
+.team .mate:nth-of-type(5) { bottom: 13%; right: 1%; }
+.team .spot { width: min(44%, 43svh); height: min(44%, 43svh); margin: auto; inset: 0; }
+.jellico .bubble { font: 400 clamp(21px, 2vw, 30px)/70px var(--font-fat); white-space: nowrap; color: var(--word); isolation: isolate; border-radius: 35px; opacity: 0; transform-origin: 50% 160%; padding: 0 34px; transition: scale 0.3s ease-in, opacity 0.12s 0.12s; position: absolute; bottom: calc(50% + min(22%, 21.5svh) + 50px); left: 50%; translate: -50%; scale: 0.2; pointer-events: none; }
+.jellico .bubble.on { opacity: 1; transition: scale 0.75s var(--boing), opacity 0.1s; scale: 1; pointer-events: auto; }
+/* his own answer waits until the team has melted back into him */
+.jellico .bubble.his { color: var(--ink); }
+.jellico .bubble.his.on { transition-delay: 0.7s; }
+.bubble::before, .bubble::after { content: ""; background: var(--ink); border-radius: 50%; width: 18px; height: 18px; position: absolute; top: calc(100% + 7px); left: 54%; box-shadow: inset 2px 3px 0 -1px #fff8; }
+.bubble::after { width: 10px; height: 10px; top: calc(100% + 28px); left: 51.5%; }
+.bubble.his::before, .bubble.his::after { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--jelly) 34%, transparent); background: white; }
+
+/* the boss */
+.boss { max-width: 1480px; min-height: 100svh; padding: 96px var(--pad) 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 90px); margin: auto; display: grid; }
+.boss .room { height: min(80svh, 720px); }
+.boss .spot { width: 70%; height: 54%; margin: auto; bottom: 3%; left: 0; right: 0; }
+.wish { text-align: center; grid-template-rows: 1fr auto; gap: 16px; place-items: center; width: min(480px, 100%); min-height: min(30%, 194px); padding: 24px 30px 22px; display: grid; position: absolute; top: 2%; left: 50%; translate: -50%; border-radius: 40px; isolation: isolate; }
+.jellico .wish p { font: 400 clamp(21px, 1.9vw, 28px)/1.18 var(--font-fat); text-wrap: balance; animation: 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both rise; }
+.wish div { flex-wrap: wrap; justify-content: center; gap: 8px; display: flex; }
+.jellico .wish .fat { background: var(--ink); min-height: 50px; color: var(--word); font-size: 20px; }
+.jellico .wish .fat.quiet { background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); margin: 0; padding: 0 24px; }
+/* Small solid buttons have their own curved reflection, kept clear of the label. */
+.jellico .fat { position: relative; isolation: isolate; background: linear-gradient(180deg, var(--jelly-highlight), var(--word) 48%, color-mix(in oklab, var(--word) 80%, var(--milk))); box-shadow: inset 0 1px 1px var(--jelly-highlight), inset 0 -3px 5px color-mix(in oklab, var(--jelly) 20%, transparent), 0 3px 2px color-mix(in oklab, var(--ink) 22%, transparent), 0 6px 10px -5px color-mix(in oklab, var(--ink) 28%, transparent); }
+.jellico .fat::before { content: ""; position: absolute; pointer-events: none; z-index: -1; top: 4px; left: 12%; right: 12%; height: 30%; border-radius: 50%; background: linear-gradient(180deg, color-mix(in oklab, var(--jelly-highlight) 58%, transparent), transparent); }
+.jellico .wish .fat:not(.quiet) { background: linear-gradient(180deg, color-mix(in oklab, var(--ink) 70%, var(--jelly)), var(--ink) 60%, color-mix(in oklab, var(--ink) 80%, var(--jelly))); box-shadow: inset 0 1px 1px color-mix(in oklab, var(--word) 45%, transparent), inset 0 -3px 5px color-mix(in oklab, var(--ink) 75%, transparent), 0 3px 2px color-mix(in oklab, var(--ink) 22%, transparent); }
+.jellico .fat.quiet { box-shadow: inset 0 1px 1px color-mix(in oklab, var(--word) 28%, transparent), inset 0 -2px 3px color-mix(in oklab, var(--ink) 15%, transparent); }
+.jellico .fat:active { box-shadow: inset 0 2px 5px color-mix(in oklab, var(--ink) 22%, transparent), inset 0 -1px 1px color-mix(in oklab, var(--word) 40%, transparent); }
+.wish::before, .wish::after { content: ""; width: 18px; height: 18px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--jelly) 34%, transparent); background: white; border-radius: 50%; position: absolute; top: calc(100% + 8px); left: 54%; }
+.wish::after { width: 10px; height: 10px; top: calc(100% + 30px); left: 51.5%; }
+.jellico .vows h2 { margin-bottom: clamp(18px, 3.6svh, 36px); font-size: clamp(38px, min(5vw, 9.4svh), 74px); }
+.jellico .vows li { padding: 9px 0 9px 34px; position: relative; }
+.vows li::before { content: ""; background: radial-gradient(circle at 34% 30%, white 0 13%, transparent 21%), var(--jelly); border-radius: 50%; width: 18px; height: 18px; position: absolute; top: 15px; left: 0; }
+.jellico .vows h3 { font-size: clamp(24px, 2.1vw, 31px); line-height: 1.15; }
+.jellico .vows p { text-wrap: pretty; max-width: 27em; margin-top: 4px; font-size: clamp(18px, 1.45vw, 21px); }
+
+/* questions */
+.questions { max-width: 1480px; min-height: 100svh; padding: 108px var(--pad) 40px; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-content: center; gap: 0 clamp(24px, 4vw, 72px); margin: auto; display: grid; }
+.jellico .questions h2 { font-size: clamp(38px, min(5vw, 9.4svh), 74px); }
+.questions .room { grid-row: 2; height: auto; min-height: 320px; }
+.questions .wall { inset: 18% 43% 18% 0; font-size: clamp(60px, 9vw, 130px); }
+.questions .spot { width: 44%; height: 70%; margin: auto; top: 0; bottom: 0; right: 2%; }
+.answers { grid-area: 1 / 2 / 3; align-content: center; align-self: center; gap: 12px; min-height: 560px; display: grid; }
+.answer { border-radius: 34px; isolation: isolate; position: relative; }
+.jellico .answer h3 { text-wrap: pretty; font-size: clamp(20px, 1.75vw, 26px); line-height: 1.15; }
+.jellico .answer button { text-align: left; border-radius: 34px; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 68px; padding: 12px 26px 12px 30px; display: flex; }
+.answer button i { width: 22px; height: 22px; transition: rotate 0.7s var(--boing); flex: none; position: relative; }
+.answer button i::before, .answer button i::after { content: ""; background: currentColor; border-radius: 2px; position: absolute; inset: 9px 0; }
+.answer button i::after { transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.3, 1); rotate: 90deg; }
+.answer.on button i::after { rotate: 0deg; }
+.answer > div { visibility: hidden; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s 0.5s; display: grid; }
+.answer.on > div { visibility: visible; grid-template-rows: 1fr; transition-delay: 0s; }
+.answer > div > div { min-height: 0; overflow: hidden; }
+.jellico .answer p { text-wrap: pretty; max-width: 40em; padding: 0 34px 24px 30px; }
+
+.address { white-space: nowrap; user-select: text; font-weight: 750; }
+.address button { text-align: left; text-underline-offset: 0.18em; min-width: 64px; margin: -10px -6px -10px 0; padding: 10px 6px; text-decoration: underline; text-decoration-thickness: 2px; }
+.jellico #want { font-size: 27px; }
+
+/* footer */
+.jellico footer { position: relative; min-height: 138px; padding: 8px var(--pad) 18px; text-align: center; align-content: center; justify-items: center; gap: 2px; font-size: 17px; display: grid; }
+.jellico footer nav { flex-wrap: wrap; justify-content: center; gap: 0 6px; display: flex; }
+.jellico footer a { border-radius: 22px; padding: 0 13px; font-weight: 650; line-height: 44px; text-decoration: none; }
+.jellico footer a:hover { text-underline-offset: 0.2em; text-decoration: underline; text-decoration-thickness: 2px; }
+.jellico footer p { text-wrap: balance; }
+.jellico footer b { font-weight: 750; }
+
+@media (max-width: 960px) { .nav nav a:nth-of-type(2n) { display: none; } }
+@media (max-width: 1000px) {
+  .hero { --low: 44px; padding-bottom: var(--low); }
+  .press { gap: 2px; }
+  .hint { align-content: center; min-height: 44px; line-height: 1.25; display: grid; }
+  .hero .hint { padding: 0 48px; }
+  .knobs { width: min(640px, 100% - 2 * var(--pad)); left: 0; right: 0; bottom: calc(var(--low) + 80px); pointer-events: none; justify-content: space-between; margin: auto; padding: 0 12px; }
+  .jellico .knobs button { pointer-events: auto; width: 44px; height: 44px; }
+}
+@media (max-width: 760px) {
+  .jellico h1, .jellico h2 { font-size: clamp(37px, 11.2vw, 60px); }
+  .sub { font-size: 17.5px; }
+  .nav { width: calc(100% - 24px); height: 58px; padding: 0 7px 0 22px; top: 10px; }
+  .nav nav { display: none; }
+  .jellico .logo { font-size: 27px; }
+  .jellico .cta { padding: 0 20px; font-size: 18px; line-height: 44px; }
+  .hero, .get { padding-top: 84px; }
+  .hero { --low: max(36px, env(safe-area-inset-bottom) + 26px); }
+  .knobs { width: calc(100% - 28px); bottom: calc(var(--low) + 81px); padding: 0; }
+  :is(.hero, .get) .wall { inset: 0 0 66%; }
+  :is(.hero, .get) .spot { height: min(78%, 560px); bottom: 5%; }
+  .ask { gap: 6px; height: 80px; padding: 0 12px 0 27px; }
+  .line { flex-direction: column; justify-content: center; align-items: stretch; gap: 0; }
+  .ask label { font-size: 16px; line-height: 20px; }
+  .jellico .ask input { flex: none; height: 34px; font-size: 26px; }
+  .jellico .fat { padding: 0 19px; font-size: 20px; }
+  .hint { font-size: 16px; }
+  .who { padding: 84px 0 22px; }
+  .reel { height: clamp(250px, 50svh, 460px); }
+  .reel .wall { inset: 5% 14px 58%; }
+  .reel .spot { width: 56vw; height: 66%; bottom: 5%; }
+  .reel li span { display: none; }
+  .told { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+  .jellico .arrow { display: none; }
+  .does { min-height: 4.05em; }
+  .day { padding-top: 84px; }
+  .row { grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); gap: 10px; height: 100svh; min-height: 600px; padding: 84px 20px 12px; }
+  .jellico .row .room { order: 1; height: 100%; }
+  .row .wall { inset: 0 0 58%; font-size: clamp(70px, 27vw, 150px); }
+  .row .spot { width: 80%; height: 72%; bottom: 6%; }
+  .said::before, .said::after { display: none; }
+  .talk { text-align: center; justify-items: center; }
+  .jellico .talk h3 { font-size: clamp(30px, 8.6vw, 44px); }
+  .hold { text-align: center; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 84px 16px 20px; }
+  .tale { display: contents; }
+  .jellico .tale h2 { order: 0; margin: 0; }
+  .hold .room { order: 1; }
+  .tale ol { order: 2; align-content: start; min-height: 128px; display: grid; }
+  .jellico .tale li { opacity: 0; grid-area: 1 / 1; padding: 0; }
+  .tale li::before { display: none; }
+  .tale li > div { grid-template-rows: 1fr; }
+  .tale li p { text-wrap: balance; margin: 6px auto 0; }
+  .team .spot { width: 46%; height: 40%; }
+  .jellico .bubble { padding: 0 24px; font-size: 21px; line-height: 58px; bottom: calc(50% + min(20%, 23vw) + 42px); }
+  .team .mate { width: 31%; height: 22%; }
+  .team .mate:nth-of-type(2), .team .mate:nth-of-type(3) { top: 2%; }
+  .team .mate:nth-of-type(4), .team .mate:nth-of-type(5) { bottom: 14%; }
+  .boss { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 84px 20px 24px; }
+  .boss .vows { display: contents; }
+  .jellico .vows h2 { order: 0; margin: 0; }
+  .boss .room { order: 1; height: 400px; }
+  .vows ul { order: 2; }
+  .boss .spot { height: 46%; }
+  .wish { min-height: 166px; padding: 20px 20px 18px; }
+  .jellico .vows h2 { text-align: center; }
+  .questions { grid-template-rows: auto; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; padding: 84px 14px 28px; }
+  .jellico .questions h2 { text-align: center; }
+  .questions .room { grid-row: auto; height: 190px; min-height: 0; }
+  .questions .wall { inset: 12% 42% 12% 8%; }
+  .questions .spot { width: 42%; height: 84%; right: 8%; }
+  .answers { grid-area: auto; gap: 10px; min-height: 0; }
+  .answer button { min-height: 64px; padding: 12px 22px 12px 24px; }
+  .jellico .answer p { padding: 0 24px 22px; }
+  .get { height: 100svh; padding-bottom: 12px; }
+  .get .spot { height: min(72%, 560px); }
+  .jellico #want { font-size: 22px; }
+  .jellico footer { padding: 4px 14px max(18px, env(safe-area-inset-bottom)); font-size: 16px; }
+  .jellico footer a { padding: 0 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .jellico *, .jellico *::before, .jellico *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  /* Wall.tsx measures this word right after resizing it, so its size must change at once */
+  .jellico .wall span { transition-property: none !important; }
+  .jellico .jelly-live { transform: none !important; }
+  .jellico .plate.jelly-live { translate: -50% !important; rotate: none !important; scale: none !important; }
+}
+
+/* fallback pages when a route is missing or fails */
+.error-page { display: grid; place-items: center; min-height: 100svh; padding: 24px; font-family: var(--font-text); color: var(--ink); background: var(--milk); }
+.error-card { max-width: 28rem; text-align: center; }
+.error-card h1 { margin: 0 0 8px; font: 400 clamp(64px, 12vw, 112px)/1 var(--font-fat); text-shadow: var(--jelly-letter-shadow); }
+.error-card h2 { margin: 0 0 8px; font: 600 1.35rem/1.2 var(--font-text); }
+.error-card p { margin: 0 0 24px; }
+.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.error-actions a, .error-actions button { padding: 12px 20px; border: 0; border-radius: 999px; font: 400 18px/1 var(--font-fat); color: var(--word); text-decoration: none; background: var(--ink); cursor: pointer; }
+.error-actions a + a { color: var(--ink); background: var(--word); }
